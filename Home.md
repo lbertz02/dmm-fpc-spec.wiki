@@ -12,6 +12,8 @@ Policy Related Concepts
 
 * Rules - A structure that has a Collection of Descriptors and Actions.  All Descriptors MUST be satisfied before the Actions are taken.  This is known as an _AND_ Descriptor list, i.e. Descriptor 1 AND Descriptor 2 AND ... Descriptor X MUST be satisfied for the rule to apply.  These are an internal to the Policy, i.e. it is not a first class, visible object at the top level of an agent.  Each Action and Descriptor are given Identifiers to assist in deleting individual list members of the Rule.  Every Action also comes with an order value that specifies the execution order of Actions and simplifies DPN processing.
 
-* Policies - These are a collection of Rules.  Each Policy has a Policy Identifier.  
+* Policies - These are a collection of Rules.  Each Policy has a Policy Identifier and a List of Rules/Order pairs. Unlike the AND filter matching the Policy uses and OR matching to find the first Rule whose Descriptors are satisfied by the packet.  The search for a Rule to apply to packet is executed according to the Order values of the Rules.   This is an ascending order search, i.e. the Rule with the lowest Order value is tested first and if its Descriptors are not satisfied by the packet the Rule with the next lowest Order value is tested.   
+
+ 
 
 
