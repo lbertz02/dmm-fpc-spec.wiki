@@ -18,7 +18,9 @@ In doing this Ports were retained but now represent collections of multiple Rule
 
 ## Ports and Contexts
 
-Ports  
+Ports - Ports contain Policy Groups (via reference to their Policy Group Identifiers) and have an Identifier.  They may be instantiated on the DPN at the discretion of the Agent.  Being Policy driven and having the ability to specify Rules with Forwarding related Actions, Ports have the 
+
+ 
  
 
 
