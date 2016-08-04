@@ -16,7 +16,9 @@ In doing this Ports were retained but now represent collections of multiple Rule
 
 * Policy Groups - This is an aggregation of Policies and provides a convenience mechanism for aggregation.  Common applications include aggregating Policies that are defined by different functions, e.g. Network Address Translation, Security, etc.  The structure has an Identifier and references the Policies via their Identifiers.   
 
- 
+## Ports and Contexts
+
+Ports  
  
 
 
