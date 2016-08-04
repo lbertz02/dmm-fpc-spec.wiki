@@ -1,3 +1,18 @@
 # Changes in Concepts Since 03
 
 The largest change is that we have collapsed the two models that were present in Version 3. 
+
+In doing this Ports were retained but now represent collections of multiple Rule Groupings as opposed to a single one.
+
+Policy Related Concepts
+
+* Actions - A specific treatment applied to a packet.  Actions are assigned an identifier and contain a type and value.
+
+* Descriptor - An entity that describes a filter for a packet.  If the packet matches (passes) the filter it is said to be consumed by or taken by the Descriptor.  Many specifications also used the terms Filter, Traffic Descriptor or Traffic Selector (an RFC 6088 term).  A packet that meets the criteria of a Descriptor is said to _satisfy_, _pass_ or _is consumed by_ the Descriptor.  Descriptors  are assigned an identifier and contain a type and value.
+
+* Rules - A structure that has a Collection of Descriptors and Actions.  All Descriptors MUST be satisfied before the Actions are taken.  This is known as an _AND_ principal, i.e. Descriptor 1 AND Descriptor 2 AND ... Descriptor X MUST be satisfied for the rule to apply.  These are an internal to the Policy, i.e. it is not a first class, visible object at the top level of an agent.  Each Action and Descriptor are given Identifiers to assist in deleting individual list members of the Rule.  Every Action also comes with an order value that specifies the execution order of Actions and simplifies DPN processing.
+
+ 
+* Policies - These are a collection of Rules.  Each Policy has a Policy Identifier.  
+
+
