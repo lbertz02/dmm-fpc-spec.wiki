@@ -18,9 +18,9 @@ In doing this Ports were retained but now represent collections of multiple Rule
 
 ## Ports and Contexts
 
-Ports - Ports contain Policy Groups (via reference to their Policy Group Identifiers) and have an Identifier.  They may be instantiated on the DPN at the discretion of the Agent.  Being Policy based and having the ability to specify Rules with Forwarding related Actions, Ports can take on functions such as Network Address Translation, Routing, etc.  
+* Ports - Ports contain Policy Groups (via reference to their Policy Group Identifiers) and have an Identifier.  They may be instantiated on the DPN at the discretion of the Agent.  Being Policy based and having the ability to specify Rules with Forwarding related Actions, Ports can take on functions such as Network Address Translation, Routing, etc.  
 
-Contexts - Contexts provide Port functionality with a focus on hierarchically related forwarding functions such as Mobility.  They have attributes such as uplink/downlink Quality of Service (QoS) and tunnel and assigned IP, e.g. delegating prefixes, as well as the ability to reference parent Contexts.  When a parent Context is reference the descendent, e.g. child, can inherit required properties and policies.  Contexts all have fate sharing - when a Context is deleted all of its descendants are deleted.
+* Contexts - Contexts provide Port functionality with a focus on hierarchically related forwarding functions such as Mobility.  They have attributes such as uplink/downlink Quality of Service (QoS) and tunnel and assigned IP, e.g. delegating prefixes, as well as the ability to reference parent Contexts.  When a parent Context is reference the descendent, e.g. child, can inherit required properties and policies.  Contexts all have fate sharing - when a Context is deleted all of its descendants are deleted.
 
  
  
