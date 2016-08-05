@@ -20,7 +20,15 @@ In doing this Ports were retained but now represent collections of multiple Rule
 
 * Ports - Ports contain Policy Groups (via reference to their Policy Group Identifiers) and have an Identifier.  They may be instantiated on the DPN at the discretion of the Agent.  Being Policy based and having the ability to specify Rules with Forwarding related Actions, Ports can take on functions such as Network Address Translation, Routing, etc.  
 
-* Contexts - Contexts provide Port functionality with a focus on hierarchically related forwarding functions such as Mobility.  They have attributes such as uplink/downlink Quality of Service (QoS) and tunnel and assigned IP, e.g. delegating prefixes, as well as the ability to reference parent Contexts.  When a parent Context is reference the descendent, e.g. child, can inherit required properties and policies.  Contexts all have fate sharing - when a Context is deleted all of its descendants are deleted.
+* Contexts - Contexts provide Port functionality with a focus on hierarchically related forwarding functions such as Mobility.  They have attributes such as uplink/downlink Quality of Service (QoS) and tunnel and assigned IP, e.g. delegating prefixes, as well as the ability to reference parent Contexts.  When a parent Context is reference the descendent, e.g. child, can inherit required properties and policies.  Contexts have fate sharing - when a Context is deleted all of its descendants are deleted.  They are also assigned Data Plane Nodes (DPNs).
+
+## Data Plane Nodes (Topology)
+
+Data Plane Nodes may be organized into _Data Plane Groups_.  A Context is attached to a DPN Group indirectly (by reference to the DPN Group Identifier) or directly through specification of the structure in the Context.
+
+A DPN specifies the connectivity information for the Agent, supported Control Protocols and the DPN Groups it is a part of. 
+
+DPN Groups specify the Mobility Role, supported access technologies and mobility profiles.  It also specifies connected peer groups.
 
  
  
