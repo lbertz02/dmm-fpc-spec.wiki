@@ -19,7 +19,11 @@ Operation Input contains the following information:
 * Ports
 * Contexts
 
-When Configure is invoked only a single op-input value is provided with the header.  A Configure-Bundle request will contain multiple inputs with unique ID values along with the header.
+When CONF is invoked only a single op-input value is provided with the header.  A CONF_BUNDLE request will contain multiple inputs with unique ID values along with the header.
 
+Results will be supplied per operation input.  Each result MAY contain:
+* result - One of 3 values - ok, err (error) or ok-notify-follows which indicates the message was received and an asynchronous notification will be returned regarding the final result.
+* error-type - The identity of a specific error type
+* error-information
 
-
+When responding to a CONF_BUNDLE the result will also include a list of operation results with the Operation ID the result applies to. 
