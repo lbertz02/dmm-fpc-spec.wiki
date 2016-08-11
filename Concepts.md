@@ -14,7 +14,9 @@
 
 * Ports - Ports contain Policy Groups (via reference to their Policy Group Identifiers) and have an Identifier.  They may be instantiated on the DPN at the discretion of the Agent.  Being Policy based and having the ability to specify Rules with Forwarding related Actions, Ports can take on functions such as Network Address Translation, Routing, etc.  
 
-* Contexts - Contexts provide Port functionality with a focus on hierarchically related forwarding functions such as Mobility.  They have attributes such as uplink/downlink Quality of Service (QoS) and tunnel and assigned IP, e.g. delegating prefixes, as well as the ability to reference parent Contexts.  When a parent Context is reference the descendent, e.g. child, can inherit required properties and policies.  Contexts have fate sharing - when a Context is deleted all of its descendants are deleted.  They are also assigned Data Plane Nodes (DPNs).
+* Contexts - Contexts provide Port functionality with a focus on hierarchically related forwarding functions such as Mobility.  They have attributes such as uplink/downlink Quality of Service (QoS) and tunnel and assigned IP, e.g. delegating prefixes, as well as the ability to reference parent Contexts.  When a parent Context is reference the descendant, e.g. child, can inherit required properties and policies.  Contexts have fate sharing - when a Context is deleted all of its descendants are deleted.  They are also assigned Data Plane Nodes (DPNs).
+
+Although Contexts are hierarchical Ports are not.  There are distinct advantages in Contexts for the hierarchical representation including limiting the amount of over the wire information transported and fate sharing during deletion.  However, Client MUST avoid creating deep, arbitrary hierarchies as this creates major disadvantages.   A two tier hierarchy is common in many mobility solutions but further depths SHOULD be avoided.
 
 # Data Plane Nodes (Topology)
 
