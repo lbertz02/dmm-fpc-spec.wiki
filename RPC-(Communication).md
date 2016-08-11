@@ -25,11 +25,11 @@ Operation Input contains the following information:
 
 When CONF is invoked only a single op-input value is provided with the header.  A CONF_BUNDLES request will contain multiple inputs with unique ID values along with the header.
 
-# Configure Result Values
+# Configure Result Values (CONFIG_RESULT)
 Results will be supplied per operation input. Each result contains the RESULT_STATUS and OP_ID that it corresponds to.  RESULT_STATUS may be:
 * OK - SUCCESS
 * ERR - An Error has occurred
-* OK_NOTIFY_FOLLOWS - The Operation has been accepted by the Agent but further processing is required.  A CONFIG_RESULT_NOTIFICATION will be sent once the processing has succeeded or failed.
+* OK_NOTIFY_FOLLOWS - The Operation has been accepted by the Agent but further processing is required.  A CONFIG_RESULT_NOTIFY will be sent once the processing has succeeded or failed.
 
 If the operation is successful, the result MAY contain nothing or a entities created as part of the operation. This includes optional lists of the following entities:
 * Descriptors
@@ -42,3 +42,11 @@ If the operation is successful, the result MAY contain nothing or a entities cre
 If an error occurs the following information is returned.
 * ERROR_TYPE_ID (Unsigned 32) - The identifier of a specific error type
 * ERROR_INFORMATION - An OPTIONAL string of no more than 1024 characters. 
+
+# Configuration Result Notification
+A CONFIG_RESULT_NOTIFY occurs after the Agent has completed processing related to a CONFIG or CONFIG_BUNDLES request.   It is an asynchronous communication from the Agent to the Client.
+
+The value includes the following data:
+NOTIFICATION_ID - An unsigned 32 integer for the notification.
+TIMESTAMP - An unsigned 32 integer representing the time that the notification originated from the Agent.
+A list of one or more CONFIG_RESULTS
