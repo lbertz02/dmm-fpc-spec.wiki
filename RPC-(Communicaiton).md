@@ -8,7 +8,7 @@ Each operation contains a header with the following data:
 * DELAY - Unsigned 32 - Delay in milliseconds from the time received for the operation to take effect
 * SESSION_STATE - Enumeration - Sets the expected state of the Session (entities embedded in the Operation) after successful completion of the operation.  This can be 'complete', 'incomplete' or 'outdated'.   Any operation that is 'incomplete' MAY NOT result in communication between the Agent and DPN.  If the result is 'outdated' any new operations on these entities or new references to these entities have unpredictable results.
 * ADMIN_STATUS - Sets the administrative status for all entities.  If the status is set to virtual any existing data on the DPN is removed.  If the value is set to disabled then an operation will occur on the DPN IF the entity exists on the DPN.  If set to 'active' the DPN will be provisioned.
-* OP_TYPE - Create, Update, Put, Query or Delete.
+* OP_TYPE - Create, Update, Query or Delete.
 * COMMAND_SET - An optional bitset noting the desired, technology specific requests to process.  
 * Operation Input (See below)
 
