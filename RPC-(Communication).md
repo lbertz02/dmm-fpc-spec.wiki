@@ -15,7 +15,7 @@ Each operation contains a header with the following data:
 # Operation Input
 Operation Input contains the following information:
 * OP_ID - Unsigned 64 - Operation Identifier
-* Clones or Cloning Instructions, if the feature is supported (see below)
+* Clone Instructions, if the feature is supported (see below)
 * Descriptors
 * Actions
 * Policies
@@ -50,3 +50,26 @@ The value includes the following data:
 NOTIFICATION_ID - An unsigned 32 integer for the notification.
 TIMESTAMP - An unsigned 32 integer representing the time that the notification originated from the Agent.
 A list of one or more CONFIG_RESULTS
+
+# Cloning
+Cloning is an optional feature that allows a Client to copy one structure to another in an operation.  Cloning is always done first within the operation (see Operation Order of Execution for more detail).  If a Client wants to build an object then Clone it using CONFIG_BUNDLES with the first operation being the entities to be copied and a second operation with the Cloning instructions. A CLONE operation takes two arguments, the first is the name of the target to clone and the second is the name of the newly created entity.  
+
+# COMMAND_SET
+The COMMAND_SET is a technology specific bitset that allows for a single entity to be sent in an operation with the requested sub-transactions to be completed.  For example, a Context could have the Home Network Prefix absent but it is unclear if the Client would like the address to be assigned by the Agent or if this is an error.  Rather than creating a specific command for assigning the IP a bit position in a COMMAND_SET is reserved for Agent based IP assignment.  Alternatively, an entity could be sent in an update operation that would be considered incomplete, e.g. missing some required data in for the entity, but has sufficient data to complete the instructions provided in the COMMAND_SET.
+
+# Agent's Operation Processing Order
+## General Order
+The Agent will process entities provided in an operation in the following order:
+* Clone Instructions, if the feature is supported
+* Descriptors
+* Actions
+* Policies 
+* Policy-Groups according to COMMAND_SET order processing 
+* Ports according to COMMAND_SET order processing
+* Contexts according to COMMAND_SET order processing
+
+## Command Set Order Processing
+The following Order Processing occurs when COMMAND Sets are present
+1. The Entity specific COMMAND_SET is processed according to its bit order unless otherwise specified by the technology specific COMMAND_SET.
+2. Operation specific COMMAND_SET is processed upon all applicable entities (even if they had Entity specific COMMAND_SET values present) according to its bit order unless otherwise specified by the technology specific COMMAND_SET.
+3. Operation OP_TYPE is processed for all entities.
