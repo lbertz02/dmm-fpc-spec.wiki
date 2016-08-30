@@ -73,3 +73,12 @@ The following Order Processing occurs when COMMAND Sets are present
 1. The Entity specific COMMAND_SET is processed according to its bit order unless otherwise specified by the technology specific COMMAND_SET.
 2. Operation specific COMMAND_SET is processed upon all applicable entities (even if they had Entity specific COMMAND_SET values present) according to its bit order unless otherwise specified by the technology specific COMMAND_SET.
 3. Operation OP_TYPE is processed for all entities.
+
+## Operation Reference Scopes (Optional)
+The Operations Reference Scope is an optional feature that provides the scope of references used in an operation.  They are
+1. op - All references are contained in the operation body (intra-op)
+2. bundle - All references in exist in bundle (inter-operation/intra-bundle). NOTE - If this value comes in CONFIG call it is equivalent to 'op'.
+3. storage - One or more references exist outside of the operation and bundle. A lookup to a cache / storage is required.
+4. unknown - the location of the references are unknown.  This is treated as a 'storage' type.
+
+An agent that only accepts 'op' or 'bundle' reference scope messages is referred to as 'stateless' as it has no direct memory of references outside messages themselves.   This permits low memory footprint Agents.  Even when an Agent supports all message types an 'op' or 'bundle' scoped message can be processed quickly by the Agent as it does not require storage access. 
